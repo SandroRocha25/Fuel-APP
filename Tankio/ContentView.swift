@@ -1,10 +1,3 @@
-//
-//  ContentView.swift
-//  Tankio
-//
-//  Created by José Magalhães on 23/10/2026.
-//
-
 import SwiftUI
 import SwiftData
 
