@@ -10,4 +10,3 @@ struct TankioApp: App {
         .modelContainer(for: [Vehicle.self])
     }
 }
-
