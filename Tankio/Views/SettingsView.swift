@@ -5,6 +5,11 @@ struct SettingsView: View {
     @AppStorage("distanceUnit") private var distanceUnit = "km"
     @AppStorage("volumeUnit") private var volumeUnit = "L"
     @AppStorage("consumptionUnit") private var consumptionUnit = "L/100km"
+    @AppStorage("preferredFuel") private var preferredFuel = "Gasoleo simples"
+    @AppStorage("cacheDuration") private var cacheDuration = 30
+    @AppStorage("alertHour") private var alertHour = 9
+    @AppStorage("alertMinute") private var alertMinute = 0
+    @State private var selectedTime = Date()
     
     var body: some View {
         NavigationStack {
@@ -16,6 +21,7 @@ struct SettingsView: View {
                         Text("Quilómetros (km)").tag("km")
                         Text("Milhas (mi)").tag("mi")
                     }
+                    
                     Picker("Volume", selection: $volumeUnit) {
                         Text("Litros (L)").tag("L")
                         Text("Galões").tag("gal")
@@ -24,9 +30,54 @@ struct SettingsView: View {
                         Text("L/100 km").tag("L/100km")
                     }
                 }
-                
+                Section("Combustivel") {
+                    Picker("Combustivel Preferido", selection : $preferredFuel) {
+                        Text("Gasoleo simples").tag("Gasoleo simples")
+                        Text("Gasoleo ultimate").tag("Gasoleo ultimate")
+                        Text("Gasolina simples 95").tag("Gasolina simples 95")
+                        Text("Gasolina ultimate 98").tag("Gasolina ultimate 98")
+                        Text("GPL").tag("GPL")
+                    }
+                }
+                Section("Cache") {
+                    Picker("Validade da Cache", selection : $cacheDuration) {
+                        Text("15 minutos").tag(15)
+                        Text("30 minutos").tag(15)
+                        Text("60 minutos").tag(60)
+                    }
+                }
+                DatePicker("Hora do alerta",
+                           selection: $selectedTime,
+                           displayedComponents: .hourAndMinute)
+                .onAppear {
+                    loadAlertTime()
+                }
+                .onChange(of: selectedTime) {
+                    saveAlertTime()
+                }
                 .navigationTitle("Definições")
             }
         }
     }
-}
+        
+        private func loadAlertTime() {
+            var components = DateComponents()
+            components.hour = alertHour
+            components.minute = alertMinute
+
+            if let date = Calendar.current.date(from: components) {
+                selectedTime = date
+            }
+        }
+
+        private func saveAlertTime() {
+            let components = Calendar.current.dateComponents(
+                [.hour, .minute],
+                from: selectedTime
+            )
+
+            alertHour = components.hour ?? 9
+            alertMinute = components.minute ?? 0
+        }
+    }
+
