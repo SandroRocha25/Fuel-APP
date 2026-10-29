@@ -3,9 +3,15 @@ import SwiftData
 
 @main
 struct TankioApp: App {
-      var body: some Scene {
+    @AppStorage("onboarding") private var onboarding = false
+
+    var body: some Scene {
         WindowGroup {
-            MainTabView()
+            if onboarding {
+                MainTabView()
+            } else {
+                OnboardingView()
+            }
         }
         .modelContainer(for: [Vehicle.self])
     }
