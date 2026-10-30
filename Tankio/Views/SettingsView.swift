@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 
 struct SettingsView: View {
     @AppStorage("stationsPerPage") private var stationsPerPage = 20
@@ -32,11 +33,13 @@ struct SettingsView: View {
                 }
                 Section("Combustivel") {
                     Picker("Combustivel Preferido", selection : $preferredFuel) {
-                        Text("Gasoleo simples").tag("Gasoleo simples")
-                        Text("Gasoleo ultimate").tag("Gasoleo ultimate")
+                        Text("Gasóleo simples").tag("Gasóleo simples")
+                        Text("Gasóleo especial").tag("Gasóleo especial")
                         Text("Gasolina simples 95").tag("Gasolina simples 95")
-                        Text("Gasolina ultimate 98").tag("Gasolina ultimate 98")
-                        Text("GPL").tag("GPL")
+                        Text("Gasolina especial 95").tag("Gasolina especial 95")
+                        Text("Gasolina 98").tag("Gasolina 98")
+                        Text("Gasolina especial 98").tag("Gasolina especial 98")
+                        Text("GPL Auto").tag("GPL Auto")
                     }
                 }
                 Section("Cache") {
@@ -78,6 +81,45 @@ struct SettingsView: View {
 
             alertHour = components.hour ?? 9
             alertMinute = components.minute ?? 0
+            
+            scheduleDailyNotification()
         }
+    
+    private func scheduleDailyNotification() {
+        let content = UNMutableNotificationContent()
+        content.title = "Tankio"
+        content.body = "Está na hora de consultar os preços dos combustíveis!"
+        content.sound = .default
+
+        var dateComponents = DateComponents()
+        dateComponents.hour = alertHour
+        dateComponents.minute = alertMinute
+
+        let trigger = UNCalendarNotificationTrigger(
+            dateMatching: dateComponents,
+            repeats: true
+        )
+
+        let request = UNNotificationRequest(
+            identifier: "dailyFuelAlert",
+            content: content,
+            trigger: trigger
+        )
+
+        let center = UNUserNotificationCenter.current()
+
+        center.removePendingNotificationRequests(
+            withIdentifiers: ["dailyFuelAlert"]
+        )
+
+        center.add(request) { error in
+            if let error = error {
+                print("Erro ao agendar notificação: \(error.localizedDescription)")
+            } else {
+                print("Notificação diária agendada")
+            }
+        }
+    }
+
     }
 
