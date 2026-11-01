@@ -31,6 +31,6 @@ struct TankioApp: App {
                 requestNotificationPermission()
             }
         }
-        .modelContainer(for: [Vehicle.self])
+        .modelContainer(for: [Vehicle.self, Station.self, Price.self, Favorite.self])
     }
 }
