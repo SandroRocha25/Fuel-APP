@@ -12,9 +12,10 @@ struct MainTabView: View {
 
     var body: some View {
         TabView(selection: $selectedTab) {
-            StationsView()
+            
+            HomeView()
                 .tabItem {
-                    Label("Postos", systemImage: "fuelpump")
+                    Label("Início", systemImage: "house")
                 }
                 .tag(AppTab.stations)
             
