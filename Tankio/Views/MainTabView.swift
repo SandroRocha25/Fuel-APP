@@ -4,6 +4,7 @@ enum AppTab: Hashable {
     case stations
     case map
     case favorites
+    case vehicles
     case settings
 }
 
@@ -15,32 +16,60 @@ struct MainTabView: View {
             
             HomeView()
                 .tabItem {
-                    Label("Início", systemImage: "house")
+                    Label {
+                        Text("Início")
+                    } icon: {
+                        Image(systemName: "house")
+                            .environment(\.symbolVariants, .none)
+                    }
                 }
                 .tag(AppTab.stations)
             
             StationsMapView()
                 .tabItem {
-                    Label("Mapa", systemImage: "map")
+                    Label {
+                        Text("Mapa")
+                    } icon: {
+                        Image(systemName: "map")
+                            .environment(\.symbolVariants, .none)
+                    }
                 }
                 .tag(AppTab.map)
             
             FavoritesView()
                 .tabItem {
-                    Label("Favoritos", systemImage: "star")
+                    Label {
+                        Text("Favoritos")
+                    } icon: {
+                        Image(systemName: "star")
+                            .environment(\.symbolVariants, .none)
+                    }
                 }
                 .tag(AppTab.favorites)
+            
             VehiclesView()
-                .tabItem{
-                    Label("Veículos",systemImage: "car.2")
+                .tabItem {
+                    Label {
+                        Text("Veículos")
+                    } icon: {
+                        Image(systemName: "car.2")
+                            .environment(\.symbolVariants, .none)
+                    }
                 }
+                .tag(AppTab.vehicles)
 
             SettingsView()
                 .tabItem {
-                    Label("Definições", systemImage: "gearshape")
+                    Label {
+                        Text("Definições")
+                    } icon: {
+                        Image(systemName: "gearshape")
+                            .environment(\.symbolVariants, .none)
+                    }
                 }
                 .tag(AppTab.settings)
         }
+        .tint(Color.tankioOrange)
     }
 }
 
